@@ -7,80 +7,139 @@
 <meta name="description" content="أتمتة وحملات بالذكاء الاصطناعي: أنظمة بتشيل الشغل المتكرر، وحملات من الهوية لفيلم الحملة.">
 <meta name="author" content="محمد هشام">
 <style>
+  @import url("fonts/fonts.css");
   :root{
-    --ink:#221d1f;
-    --ink2:#5b5457;
-    --line:#e9e6e4;
-    --teal:#1f7a6a;
-    --soft:#faf8f6;
+    --black:#0A0A0A; --panel:#0E0E0E; --panel2:#131313;
+    --hair:rgba(198,166,100,.22); --hair2:rgba(198,166,100,.12);
+    --gold:#C6A664; --goldlt:#E9D6A2; --text:#EDE9E1; --muted:#9C978D;
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
   body{
-    background:#fff;
-    color:var(--ink);
-    font-family:"Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;
-    font-size:16px;
-    line-height:1.9;
+    background:radial-gradient(1200px 620px at 50% -12%, #14130F 0%, #0A0A0A 62%) no-repeat, #0A0A0A;
+    color:var(--text);
+    font-family:"Fauna One","IBM Plex Sans Arabic",Almarai,system-ui,sans-serif;
+    font-weight:300;font-size:16.5px;line-height:1.95;
     -webkit-font-smoothing:antialiased;
   }
-  .wrap{max-width:760px;margin:0 auto;padding:48px 22px 64px}
-  h1{font-size:38px;line-height:1.35;margin:0 0 10px;letter-spacing:-.01em}
-  h2{font-size:22px;margin:56px 0 14px}
-  h3{font-size:17px;margin:0 0 6px}
-  p{margin:0 0 12px;color:var(--ink2)}
-  .fact{color:var(--ink2);font-size:14px;margin:0 0 20px}
-  .lead{font-size:17px;color:var(--ink)}
-  .btn{
-    display:inline-flex;align-items:center;gap:8px;
-    background:var(--ink);color:#fff;text-decoration:none;
-    padding:14px 22px;border-radius:10px;font-weight:600;font-size:16px;
-    margin:8px 0 4px;
-  }
-  .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
-  a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-  .card a{color:var(--teal);text-decoration:none}
-  .card a:hover{text-decoration:underline}
-  .cards{display:grid;gap:14px;margin-top:18px}
-  .card{border:1px solid var(--line);border-radius:16px;padding:18px 20px}
-  .card.hi{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
-  .card.hi h3{color:var(--teal)}
-  .tag{display:inline-block;font-size:12px;color:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:1px 10px;margin-bottom:8px}
-  .shot{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;display:block;margin-bottom:12px;background:var(--soft)}
-  .note{background:var(--soft);border-radius:12px;padding:14px 16px;margin:16px 0 0;font-size:14px}
-  .note b{display:block;margin-bottom:4px;font-size:13px}
-  .ba{display:grid;gap:10px;margin-top:14px}
-  .ba div{background:var(--soft);border-radius:12px;padding:14px 16px}
-  .ba .after{background:rgba(31,122,106,.10)}
-  .ba b{display:block;font-size:12px;color:var(--ink2);margin-bottom:6px}
-  .ba p{margin:0;color:var(--ink);font-size:15px}
-  ol{margin:14px 0 0;padding-inline-start:20px;color:var(--ink)}
-  ol li{margin-bottom:10px}
-  label{display:block;font-size:14px;color:var(--ink2);margin:12px 0 6px}
-  input{width:100%;font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
-  input:focus{outline:2px solid rgba(31,122,106,.35);border-color:var(--teal)}
-  .foot{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--ink2)}
-  .foot a{color:var(--ink2)}
+  ::selection{background:rgba(198,166,100,.28);color:#fff}
+  .wrap{max-width:1080px;margin:0 auto;padding:56px 24px 96px}
+
+  /* wordmark lockup */
+  .lockup{display:flex;flex-direction:column;align-items:center;text-align:center;
+    padding:6px 0 52px;border-bottom:1px solid var(--hair2);margin-bottom:60px}
+  .seal{width:42px;height:42px;border:1px solid rgba(198,166,100,.55);display:grid;place-items:center;
+    font-family:"Fauna One","Almarai","IBM Plex Sans Arabic",sans-serif;font-weight:800;font-size:13px;color:var(--gold);margin:0 0 24px;line-height:1}
+  .mark{font-family:"Fauna One","Almarai","IBM Plex Sans Arabic",sans-serif;font-weight:800;font-size:clamp(36px,5.2vw,58px);line-height:1.2;
+    background:linear-gradient(96deg,#E3C87F 0%,#FFF6DC 26%,#C6A664 52%,#9A7A38 70%,#E3C87F 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .mark-latin{margin-top:16px;font-family:"Fauna One",serif;font-size:10px;
+    letter-spacing:.44em;text-transform:uppercase;color:var(--gold);font-weight:400;padding-inline-start:.44em}
+  .mark-rule{width:52px;height:1px;background:var(--gold);opacity:.5;margin:18px 0 14px}
+  .mark-sub{font-size:12px;color:var(--muted);letter-spacing:0}
+
+  h1{font-family:"Fauna One","Almarai","IBM Plex Sans Arabic",sans-serif;font-weight:800;font-size:clamp(29px,4.5vw,54px);line-height:1.3;margin:0 0 20px;color:#F5F2EB;text-wrap:balance}
+  h2{font-family:"Fauna One","Almarai","IBM Plex Sans Arabic",sans-serif;font-weight:800;font-size:clamp(21px,2.5vw,31px);line-height:1.45;
+    margin:104px 0 20px;padding-top:26px;position:relative;color:#F5F2EB;text-wrap:balance}
+  h2::before{content:"";position:absolute;top:0;inset-inline-start:0;width:46px;height:1px;background:var(--gold);opacity:.8}
+  h3{font-family:"Fauna One","Almarai","IBM Plex Sans Arabic",sans-serif;font-weight:700;font-size:18px;line-height:1.6;margin:0 0 8px;color:#F1EDE4}
+  p{margin:0 0 14px;color:#B7B2A8;font-weight:400}
+  .fact{font-size:12.5px;color:var(--gold);margin:0 0 26px}
+  p b{color:var(--goldlt);font-weight:500}
+  .lead{font-size:17.5px;line-height:2;color:#D9D4C9;max-width:66ch}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;
+    border:1px solid var(--gold);background:transparent;color:var(--goldlt);text-decoration:none;
+    font-weight:400;font-size:15px;margin:10px 0 6px;transition:background .25s,color .25s,border-color .25s}
+  .btn:hover{background:linear-gradient(100deg,#E7CE8C,#C6A664 55%,#D9BC77);color:#0A0A0A;border-color:transparent}
+  .btn.ghost{border-color:var(--hair);color:var(--text)}
+  .btn.ghost:hover{border-color:transparent}
+  a{color:var(--goldlt);text-decoration:none;border-bottom:1px solid rgba(198,166,100,.35)}
+  .card a{border-bottom-color:rgba(198,166,100,.25)}
+  .card a:hover{border-bottom-color:var(--gold)}
+
+  .who{font-size:20px;line-height:1.8;color:#F4F0E8;margin:0 0 14px;font-weight:500;max-width:64ch}
+  .card{position:relative}
+  .spec{position:absolute;top:14px;inset-inline-start:14px;font-size:10px;line-height:1.5;color:#0A0A0A;
+    background:linear-gradient(100deg,#E3C87F,#C6A664);padding:3px 9px;z-index:2}
+  .card.text{padding-top:24px}
+  .card.text .spec{position:static;display:inline-block;margin:0 0 12px}
+  h3.sub{margin:46px 0 0;padding-top:26px;border-top:1px solid var(--hair2);
+    font-size:clamp(19px,2.1vw,25px);line-height:1.4;color:#F5F2EB}
+  .cards{display:grid;gap:1px;margin-top:26px;background:var(--hair2);border:1px solid var(--hair2)}
+  .cards.two>.card:last-child:nth-child(odd){grid-column:1/-1}
+  .card{background:#0E0E0E;padding:28px 24px}
+  .card p{font-size:15.5px;line-height:1.9}
+  .card.hi{background:#1A1710;box-shadow:inset 0 0 0 1px rgba(198,166,100,.34)}
+  .card.hi h3{color:var(--goldlt)}
+  .tag{display:inline-block;font-size:11px;color:var(--gold);margin:0 0 12px}
+  .tag::before{content:"";display:inline-block;width:18px;height:1px;background:var(--gold);vertical-align:middle;margin-inline-end:8px;opacity:.8}
+  .shot{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;margin:0 0 20px;background:#141414;
+    border:1px solid var(--hair2);filter:saturate(.94) contrast(1.03)}
+  .offer-band{margin-top:1px;background:transparent;
+    border:1px solid var(--hair2);border-top:1px solid var(--hair);padding:28px 26px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 26px}
+  .offer-band h3{color:var(--goldlt);margin:0}
+  .offer-band p{margin:0;flex:1 1 320px}
+  .campaign{margin-top:28px;border-top:1px solid var(--hair);padding-top:26px}
+  .campaign h3{font-size:20px;color:#F1EDE4;margin:0 0 4px}
+  .campaign-cols{display:grid;gap:22px;margin-top:22px}
+  .campaign-cols b{display:block;font-size:12px;color:var(--gold);font-weight:400;margin-bottom:6px}
+  .campaign-cols p{margin:0;font-size:15.5px;color:#D9D4C9;line-height:1.85}
+  .note{background:transparent;border-inline-start:1px solid var(--hair);padding:4px 20px;margin:30px 0 0;font-size:14.5px;color:var(--muted)}
+  .note b{display:block;margin-bottom:6px;font-size:11.5px;color:var(--gold);font-weight:400}
+  .ba{display:grid;gap:1px;margin-top:22px;background:var(--hair2);border:1px solid var(--hair2)}
+  .ba div{background:#0E0E0E;padding:22px}
+  .ba .after{background:#17140D}
+  .ba b{display:block;font-size:11.5px;color:var(--muted);margin-bottom:8px;font-weight:400}
+  .ba .after b{color:var(--gold)}
+  .ba p{margin:0;color:#D9D4C9;font-size:15px}
+  .ba-fig{margin:22px 0 14px;border:1px solid var(--hair2);background:#0C0C0C}
+  .ba-fig img{width:100%;display:block}
+  ol{margin:26px 0 0;padding:0;list-style:none;counter-reset:step;color:#D9D4C9;max-width:72ch}
+  ol li{counter-increment:step;position:relative;margin:0 0 20px;padding-inline-start:54px}
+  ol li::before{content:counter(step,decimal-leading-zero);position:absolute;inset-inline-start:0;top:.15em;
+    font-family:"Fauna One",serif;font-size:11.5px;letter-spacing:.14em;color:var(--gold);opacity:.9}
+  label{display:block;font-size:11.5px;color:var(--gold);margin:18px 0 8px}
+  input{width:100%;max-width:560px;display:block;font:inherit;padding:14px 16px;border:1px solid var(--hair);background:#0C0C0C;color:var(--text);border-radius:0}
+  input:focus{outline:none;border-color:var(--gold)}
+  .foot{margin-top:96px;padding-top:26px;border-top:1px solid var(--hair2);font-size:12.5px;color:var(--muted);
+    display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center}
+  .foot p{margin:0}
+  .foot-mark{display:flex;align-items:center;gap:12px;margin-inline-end:auto}
+  .foot .seal.sm{width:26px;height:26px;font-size:9px;margin:0;border-color:rgba(198,166,100,.42)}
+  .foot-name{color:var(--goldlt);font-size:13px}
+  .foot-latin{font-family:"Fauna One",serif;font-size:9px;letter-spacing:.3em;color:var(--gold);opacity:.85;padding-inline-start:.3em}
+  .foot a{color:var(--muted);border-bottom-color:var(--hair)}
   @media (min-width:820px){
-    .wrap{padding:64px 28px 80px}
-    h1{font-size:46px}
-    h2{font-size:26px}
+    .wrap{padding:76px 44px 120px}
     .cards.two{grid-template-columns:1fr 1fr}
-    .cards.three{grid-template-columns:repeat(3,1fr);align-items:start}
+    .cards.three{grid-template-columns:repeat(3,1fr)}
     .ba{grid-template-columns:1fr 1fr}
+    .campaign-cols{grid-template-columns:repeat(3,1fr);gap:0}
+    .campaign-cols>div+div{border-inline-start:1px solid var(--hair2);padding-inline-start:26px;margin-inline-start:26px}
   }
 </style>
 </head>
 <body>
 <div class="wrap">
 
+  <header class="lockup">
+    <div class="seal">م ه</div>
+    <div class="mark">محمد هشام</div>
+    <div class="mark-latin">Mohamed Hesham</div>
+    <div class="mark-rule"></div>
+    <div class="mark-sub">أتمتة وحملات</div>
+  </header>
+
   <h1>بأتمت الشغل وبعمل الحملات بالذكاء الاصطناعي</h1>
   <p class="fact">محمد هشام · مهندس ميكاترونكس · عن بعد من مصر</p>
-  <p class="lead">لأصحاب المتاجر والشركات الصغيرة اللي شغلهم اليومي بيتكرر، وعندهم حاجة عايزين يبيعوها. من ناحية ببني أنظمة أتمتة ووكلاء على n8n وMake بيردوا على عملائك من بياناتك. ومن ناحية تانية بعمل الحملات كاملة: الهوية والرسالة، وعرض الحملة، وفيلم الحملة والموشن، ومحتوى السوشيال.</p>
+  <p class="who">لأصحاب المتاجر والشركات الصغيرة اللي شغلهم اليومي بيتكرر، وعندهم حاجة عايزين يبيعوها.</p>
+  <p class="lead">من ناحية ببني أنظمة أتمتة ووكلاء على n8n وMake بيردوا على عملائك من بياناتك. ومن ناحية تانية بعمل الحملات كاملة: الهوية والرسالة، وعرض الحملة، وفيلم الحملة والموشن، ومحتوى السوشيال.</p>
   <a class="btn" id="wa-hero" href="https://wa.me/201033036487?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%85%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%AA%D9%81%D9%88%D9%84%D9%8A%D9%88%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%86%D8%AA%D9%83%D9%84%D9%85.">كلمني على الواتساب</a>
 
   <h2>خدماتي</h2>
-  <p>تلات طرق للشغل، وكلهم بيبدأوا من نفس الحاجة: حاجة في شغلك بتاخد وقت، أو حاجة بتقدمها ومحدش شايفها. الأتمتة بتشيل المتكرر، والحملة بتخلي اللي بتقدمه يوصل.</p>
+  <p>أربع طرق للشغل، وكلهم بيبدأوا من نفس الحاجة: حاجة في شغلك بتاخد وقت، أو حاجة بتقدمها ومحدش شايفها. الأتمتة بتشيل المتكرر، والحملة بتخلي اللي بتقدمه يوصل.</p>
+  <p>الأتمتة ببنيها على <b>n8n</b> وMake: ستة أنظمة على n8n وعشرة على Make.</p>
 
   <div class="cards three">
     <div class="card">
@@ -100,66 +159,69 @@
     </div>
   </div>
 
+  <div class="offer-band">
+    <span class="tag">تسويق</span>
+    <h3>حملة كاملة</h3>
+    <p>هوية ورسالة، وعرض حملة كامل، وتنفيذ من فيلم الحملة والموشن لحد تصاميم السوشيال والقوالب اللي الحساب بيمشي عليها.</p>
+  </div>
+
   <div class="note"><b>قبل ما نبدأ</b>بتشوف عينة شغالة الأول قبل أي اتفاق. مفيش التزام عليك قبل ما تشوف حاجة بتشتغل.</div>
 
   <h2>الحملات والتسويق</h2>
-  <div class="cards">
-    <div class="card hi">
-      <span class="tag">من الفكرة للفيديو</span>
-      <h3>حملة كاملة</h3>
-      <p>هوية ورسالة: دليل الهوية، والوعد اللي الحملة كلها بتقوم عليه.</p>
-      <p>عرض الحملة: الفكرة، والجمهور، والرسالة، وخطة المحتوى.</p>
-      <p>التنفيذ: فيلم الحملة، وموشن للحملة، وتصاميم السوشيال والقوالب اللي الحساب بيمشي عليها.</p>
+  <div class="campaign">
+    <span class="tag">من الفكرة للفيديو</span>
+    <h3>حملة كاملة</h3>
+    <div class="campaign-cols">
+      <div><b>هوية ورسالة</b><p>دليل الهوية، والوعد اللي الحملة كلها بتقوم عليه.</p></div>
+      <div><b>عرض الحملة</b><p>الفكرة، والجمهور، والرسالة، وخطة المحتوى.</p></div>
+      <div><b>التنفيذ</b><p>فيلم الحملة، وموشن للحملة، وتصاميم السوشيال والقوالب اللي الحساب بيمشي عليها.</p></div>
     </div>
   </div>
 
   <h2>شغلي</h2>
-  <p>كل حاجة هنا اتعملت فعلًا. «شغل تجريبي» معناه اتعمل على بيانات تجريبية ومش مشروع لعميل، و«عرض حملة» معناه عرض حملة اتعمل واتقدم لبراند.</p>
+  <p>كل اللي هنا مشروع تجريبي — مش شغل مدفوع. اتعمل من نفسي، ومفيش براند هنا كان عميل. و«شغل تجريبي» معناه اتعمل على بيانات تجريبية، و«عرض حملة» معناه عرض حملة اتعمل واتقدم لبراند.</p>
 
   <div class="cards two">
     <div class="card">
       <img class="shot" src="photos/safqa.png" alt="صفحة الفرص في صفقة: فلاتر المجال والمحافظة والسعر، وجنبها كارت بيزنس معروض">
+      <span class="spec">مشروع تجريبي</span>
       <span class="tag">تطبيق ويب</span>
       <h3>صفقة — منصة بيع وشراء بيزنس في مصر</h3>
       <p>مبنية بـ Next.js وReact وTypeScript وSupabase. البايع يرفع ملف البيزنس ومستنداته، والأدمن يراجع ويقبل أو يرفض بسبب مكتوب، والمشتري يتفرج ويحفظ ويبعت طلب شراء برقم مرجعي.</p>
     </div>
     <div class="card">
+      <img class="shot" src="photos/n8n.png" alt="سكرين شوت من n8n: workflow المساعد الشخصي بعد تشغيل ناجح، من تليجرام لوكيل ذكاء اصطناعي لأدوات الكالندر والإيميل والشيت">
+      <span class="spec">مشروع تجريبي</span>
+      <span class="tag">n8n · شغل تجريبي</span>
+      <h3>ستة أنظمة على n8n</h3>
+      <p>مساعد شخصي على تليجرام بيرد من الكالندر والإيميل والشيت، رد تلقائي على إيميلات العملاء بمسودة جاهزة، من ملف مطالبة PDF لشيت، عملاء محتملين من الخرائط للشيت، مساعد مبيعات بيكتب إيميل التجديد، وكاتب بوستات لينكدإن بالصور.</p>
+    </div>
+    <div class="card">
       <img class="shot" src="photos/iib.png" alt="لقطة من فيلم حملة IIB: عيلة على الكنبة والدنيا من الشباك">
+      <span class="spec">مشروع تجريبي</span>
       <span class="tag">عرض حملة</span>
       <h3>حملة IIB — «التغطية قبل السعر»</h3>
       <p>وسيط تأمين في دبي وأبوظبي. حملة تعليمية عن دور الوسيط: دليل هوية، وعرض حملة كامل بالفكرة والجمهور وخطة المحتوى، وفيلم الحملة «The Missing Piece»، وموشن «Domino».</p>
     </div>
     <div class="card">
-      <img class="shot" src="photos/luma.png" alt="لقطة من إعلان LUMA: بنت بتبص في المراية">
-      <span class="tag">عرض حملة</span>
-      <h3>حملة LUMA — «الضحكة اللي مأجلها»</h3>
-      <p>عيادة أسنان. حملة بتبدأ من إن الناس مش بتأجل الدكتور لأنها مش مهتمة: دليل هوية، وعرض حملة، وإعلان ٤٥ ثانية بصوت، وموشن «The Door».</p>
-    </div>
-    <div class="card">
-      <img class="shot" src="photos/make-run.png" alt="شاشة سيناريو Make وهو شغال: العروض والأسعار، مع تاريخ تشغيل ناجح واستخدام الأسبوع">
-      <span class="tag">شغل تجريبي</span>
-      <h3>ستاشر نظام أتمتة</h3>
-      <p>ستة على n8n وعشرة على Make: رد تلقائي على إيميلات العملاء، من ملف المطالبة للشيت، عملاء محتملين من الخرائط، متابعة الفواتير، تذكير تجديد الوثائق، وتقارير أسبوعية.</p>
-    </div>
-    <div class="card">
-      <img class="shot" src="photos/haboub.png" alt="لقطة من الحلقة الرابعة: حبوّب والقطة جنب الطرابيزة المليانة بصمات إيدين">
-      <span class="tag">مشروع شخصي</span>
-      <h3>حبوّب — قناة كرتون أطفال بالعربي</h3>
-      <p>الحلقة بتتعمل من أول السكريبت، للصوت والأغنية، للمشاهد والموشن، لحد ملف الفيديو النهائي. الحلقة الرابعة خمس دقايق بالظبط، ودرسها غسل الإيدين قبل الأكل.</p>
-    </div>
-    <div class="card">
+      <img class="shot" src="photos/agent-support.png" alt="مخرجات بوت الدعم: محادثة عربية فيها رد من سياسة الشحن مع المصدر، ورفض واضح لسؤال مالوش إجابة في الملفات">
+      <span class="spec">مشروع تجريبي</span>
       <span class="tag">وكيل</span>
       <h3>بوت دعم بالعربي</h3>
       <p>بوت تليجرام لخدمة عملاء متجر: بيرد من ملفات الشركة ببحث على نص عربي مطبّع، بيجمع بيانات العميل على خطوات، وبيحوّل لموظف بشري لما السؤال يخرج عن المتاح.</p>
       <p><a href="https://github.com/mohammedhesham-eg/arabic-support-bot">الكود على GitHub</a></p>
     </div>
     <div class="card">
+      <img class="shot" src="photos/agent-docs.png" alt="مخرجات مساعد المستندات: إجابة من مستند السياسة مع اسم الملف ورقم المقطع، ورفض واضح لسؤال إجابته مش في المستندات">
+      <span class="spec">مشروع تجريبي</span>
       <span class="tag">وكيل</span>
       <h3>مساعد مستندات</h3>
       <p>ترفع ملف PDF أو Word بالعربي أو الإنجليزي وتسأل. الإجابة من مستنداتك بس ومعاها المصدر، ولو الإجابة مش موجودة بيرفض بوضوح بدل ما يخترع.</p>
       <p><a href="https://github.com/mohammedhesham-eg/rag-docs-assistant">الكود على GitHub</a></p>
     </div>
     <div class="card">
+      <img class="shot" src="photos/agent-reports.png" alt="مخرجات وكيل التقارير: ملخص يومي بالعربي بالطلبات والمبيعات والمرتجعات، وجنبه الأرقام الشاذة والمتوسط المعتاد لكل رقم">
+      <span class="spec">مشروع تجريبي</span>
       <span class="tag">وكيل</span>
       <h3>وكيل التقارير</h3>
       <p>بيقرأ أرقام من Google Sheets أو من ملف، يطلع ملخص يومي بالعربي، يلقط الأرقام الشاذة، ويبعت التقرير على تليجرام أو إيميل بجدولة.</p>
@@ -167,26 +229,10 @@
     </div>
   </div>
 
-  <h2>قبل وبعد</h2>
-  <div class="ba">
-    <div>
-      <b>قبل — متابعة الفواتير</b>
-      <p>الفواتير المتأخرة بتتكشف آخر الشهر لما حد يفتكر يبص.</p>
-    </div>
-    <div class="after">
-      <b>بعد</b>
-      <p>أول ما فاتورة تعدي ميعادها، تذكير بيوصل للمحاسب لوحده.</p>
-    </div>
-    <div>
-      <b>قبل — ردود العملاء</b>
-      <p>نفس الردود بتتكتب كل مرة، وبعض الإيميلات بتقعد من غير رد.</p>
-    </div>
-    <div class="after">
-      <b>بعد</b>
-      <p>رد قصير بلغة العميل من دليل الشركة بس، وشخص بيوافق قبل ما أي حاجة تتبعت.</p>
-    </div>
-  </div>
-  <p class="fact">أمثلة من أنظمة الأتمتة اللي اتبنت على بيانات تجريبية.</p>
+  <h3 class="sub">قبل وبعد</h3>
+  <figure class="ba-fig">
+    <img src="photos/ba.png" alt="قبل وبعد من نفس الـ workflow في n8n: قبل، حد بيدوس Run ويختار ملف المطالبة ويكتب الأرقام في الشيت بإيده. بعد، الأرقام بتتقرا وتتكتب في الشيت في ٢٠٫٧ ثانية والتشغيل مسجّل Succeeded.">
+  </figure>
 
   <h2>إزاي بنشتغل</h2>
   <ol>
@@ -208,6 +254,7 @@
   <p>أو على الإيميل <a href="mailto:mhmdhesham724@gmail.com">mhmdhesham724@gmail.com</a>، وعلى الموبايل <span dir="ltr">01033036487</span>.</p>
 
   <div class="foot">
+    <div class="foot-mark"><span class="seal sm">م ه</span><span class="foot-name">محمد هشام</span><span class="foot-latin">MOHAMED HESHAM</span></div>
     <p>آخر تحديث للصفحة: ١٦ ديسمبر ٢٠٢٦.</p>
     <p><a href="https://wa.me/201033036487?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%85%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%AA%D9%81%D9%88%D9%84%D9%8A%D9%88%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%86%D8%AA%D9%83%D9%84%D9%85.">كلمني على الواتساب</a></p>
   </div>
